@@ -15,7 +15,7 @@ hl.monitor({
     sdr_max_luminance   = 400,
     min_luminance	= 0,
     max_luminance	= 650,
-    sdrsaturation	= 1.2,
+    sdrsaturation	= 1,
     })
 
 --    ┏┓┏┓┳┳┳┓┏┓┏┓┳┓  ┏┓┏┓┳┓┏┓┳┏┓

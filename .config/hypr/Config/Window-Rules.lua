@@ -130,5 +130,5 @@ hl.window_rule({ float = true, center = true, size = "780 980", max_size = "780 
 --    ┗┛┛┗┗┛┗┛┛┗  ┛┗┗┛┗┛┗┛┗┛
 hl.layer_rule({ no_anim = true, match = { namespace = "selection" } })
 hl.window_rule({ stay_focused = true, match = { class = "vicinae" } })
-hl.layer_rule({ no_blur = true, match = { namespace = "^(waybar|swayosd)$" } })
+hl.layer_rule({ no_blur = true, match = { namespace = "^(waybar|swayosd|swaync-notification-window)$" } })
 hl.layer_rule({ blur = true, blur_popups = true, ignore_alpha = 0.85, match = { namespace = "^(vicinae)$" } })
