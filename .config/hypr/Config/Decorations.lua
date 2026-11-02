@@ -38,7 +38,7 @@ hl.config({
         blur = {
             enabled             = true,
             popups              = false,
-            size                = 1,
+            size                = 2,
             passes              = 3,
             vibrancy            = 0.75,
             vibrancy_darkness   = 0.75,
@@ -46,7 +46,7 @@ hl.config({
             brightness          = 0.15,
             popups_ignorealpha  = 0.80,
 	    variant		= 'aurora',
-	    	aurora	= { intensity = 0, speed = 6 }
+	    	aurora	= { intensity = 0, speed = 7 }
         },
         shadow = {
             enabled        = true,
