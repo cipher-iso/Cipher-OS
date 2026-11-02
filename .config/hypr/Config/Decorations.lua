@@ -38,13 +38,15 @@ hl.config({
         blur = {
             enabled             = true,
             popups              = false,
-            size                = 2,
-            passes              = 4,
+            size                = 1,
+            passes              = 3,
             vibrancy            = 0.75,
-            vibrancy_darkness   = 0.15,
+            vibrancy_darkness   = 0.75,
             contrast            = 10,
             brightness          = 0.15,
             popups_ignorealpha  = 0.80,
+	    variant		= 'aurora',
+	    	aurora	= { intensity = 0, speed = 6 }
         },
         shadow = {
             enabled        = true,
@@ -57,7 +59,7 @@ hl.config({
 	    enabled 	   = true,
 	    range 	   = 40,
 	    render_power   = 4,
-	    color	   = "rgba(" .. PRIMARY .. "10)",
+	    color	   = "rgba(" .. PRIMARY .. "05)",
 	    color_inactive = "rgba(00000000)",
 	},
 	motion_blur = {
@@ -66,13 +68,13 @@ hl.config({
 	},
 	wobble	= {
 	    enabled 		= true,
-	    mesh    		= 12,
-	    stiffness		= 200,
-	    damping		= 12,
+	    mesh    		= 32,
+	    stiffness		= 750,
+	    damping		= 25,
 	    mass		= 1,
-	    intensity		= 0.2,
-	    value_epsilon 	= 0.25,
-	    velocity_epsilon 	= 2,
+	    intensity		= 0.5,
+	    value_epsilon 	= 0,
+	    velocity_epsilon 	= 0,
 	},
     },
 })

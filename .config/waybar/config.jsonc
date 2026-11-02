@@ -131,6 +131,11 @@
     		"format-source-muted": "",
 		"tooltip-format": "[ INPUT {source_volume}% ]"
 	},
+	"custom/battery": {
+		"exec": "~/.config/waybar/Modules/Battery",
+		"return-type": "json",
+		"interval": 60
+	},
 /* IDLE INHIBITOR */
 	"idle_inhibitor": {
 		"format": "{icon}",

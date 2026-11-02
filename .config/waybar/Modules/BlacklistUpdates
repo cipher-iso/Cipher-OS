@@ -1,4 +1,8 @@
 
+kmod
+mtools
+clang-libs
+usbutils
 brotli
 patch
 union

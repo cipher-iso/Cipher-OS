@@ -1,0 +1,108 @@
+#!/usr/bin/env bash
+
+# [ DIVIDER BETWEEN DEVICES IN BAR ]
+DIVIDER=" | "
+
+# [ TOOLTIP TITLE ]
+TITLE="[ BATTERY LEVELS ]"
+
+# [ DEVICE NAMES IN TOOLTIP ]
+MOUSE_NAME="G502 X Plus"
+HEADSET_NAME="Headset"
+
+# [ BAR ICONS ]
+MOUSE_ICON="󰍽"
+HEADSET_ICON="󰋋"
+
+# [ CLASS "critical" AT OR BELOW THIS % ]
+CRITICAL_LEVEL=15
+
+# [ MIN GAP BETWEEN NAME AND VALUE ]
+MIN_GAP=6
+
+# [ ALL CAPS NAMES (1 = YES, 0 = NO) ]
+UPPERCASE=1
+
+# [ GLYPHS: TOP / MIDDLE / BOTTOM / SINGLE ROW ]
+LEFT_TOP="┏";    RIGHT_TOP="┓"
+LEFT_MID="┃";    RIGHT_MID="┃"
+LEFT_BOT="┗";    RIGHT_BOT="┛"
+LEFT_ONE="━";    RIGHT_ONE="━"
+
+# [ BATTERY ICONS: 10% TO 100% ]
+ICONS=(󰁺 󰁻 󰁼 󰁽 󰁾 󰁿 󰂀 󰂁 󰂂 󰁹)
+
+# [ END OF SETTINGS ]
+
+names=(); vals=(); parts=(); class=""
+
+# [ ADD A DEVICE: NAME, PERCENT ]
+add_device() {
+  local name="$1" pct="$2" idx
+  [ "$UPPERCASE" = 1 ] && name="${name^^}"
+
+  # [ PICK NEAREST ICON ]
+  idx=$(( (pct + 5) / 10 - 1 ))
+  (( idx < 0 )) && idx=0
+  (( idx > 9 )) && idx=9
+
+  names+=("$name")
+  vals+=("${pct}%")
+  parts+=("${ICONS[idx]}")
+  [ "$pct" -le "$CRITICAL_LEVEL" ] && class="critical"
+}
+
+# [ MOUSE (SOLAAR) ]
+mouse=$(solaar show 2>/dev/null | grep -i -A8 "G502" | grep -i battery | grep -o '[0-9]\+%' | head -n1 | tr -d '%')
+[[ "$mouse" =~ ^[0-9]+$ ]] && add_device "$MOUSE_NAME" "$mouse"
+
+# [ HEADSET (HEADSETCONTROL) ]
+headset=$(headsetcontrol -b -c 2>/dev/null)
+[[ "$headset" =~ ^[0-9]+$ ]] && add_device "$HEADSET_NAME" "$headset" "$HEADSET_ICON"
+
+# [ NOTHING CONNECTED: HIDE MODULE ]
+count=${#names[@]}
+if [ "$count" -eq 0 ]; then
+  echo '{"text":""}'
+  exit 0
+fi
+
+# [ SIZES ]
+longest=0; maxv=0
+for i in "${!names[@]}"; do
+  (( ${#names[i]} > longest )) && longest=${#names[i]}
+  (( ${#vals[i]}  > maxv ))    && maxv=${#vals[i]}
+done
+width=$(( longest + MIN_GAP ))
+total=$(( width + maxv + 4 ))
+
+# [ CENTERED TITLE ]
+pad=$(( (total - ${#TITLE}) / 2 ))
+(( pad < 0 )) && pad=0
+printf -v tip '%*s%s' "$pad" "" "$TITLE"
+
+# [ ROWS ]
+for i in "${!names[@]}"; do
+  n=$(( i + 1 ))
+
+  # [ PICK GLYPHS BY POSITION ]
+  if   (( count == 1 )); then l=$LEFT_ONE; r=$RIGHT_ONE
+  elif (( n == 1 ));     then l=$LEFT_TOP; r=$RIGHT_TOP
+  elif (( n == count )); then l=$LEFT_BOT; r=$RIGHT_BOT
+  else                        l=$LEFT_MID; r=$RIGHT_MID
+  fi
+
+  printf -v row '%s %-*s%*s %s' "$l" "$width" "${names[i]}" "$maxv" "${vals[i]}" "$r"
+  tip+="\\n${row}"
+done
+
+# [ BAR TEXT ]
+text="[ "
+for i in "${!parts[@]}"; do
+  (( i > 0 )) && text+="$DIVIDER"
+  text+="${parts[i]}"
+done
+text+=" ]"
+
+# [ OUTPUT JSON FOR WAYBAR ]
+printf '{"text":"%s","class":"%s","tooltip":"%s"}\n' "$text" "$class" "$tip"

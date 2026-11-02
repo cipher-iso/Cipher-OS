@@ -5,8 +5,6 @@
 hl.window_rule({ workspace = "1", focus_on_activate = true, 	  match = { class = "vivaldi-stable" }})
 hl.window_rule({ workspace = "2 silent",  			  match = { class = "discord" }})
 hl.window_rule({ workspace = "3 silent",  			  match = { class = "steam", title = "^(Steam|Sign in to Steam)$" }})
-hl.window_rule({ workspace = "4 silent", move = "(1988) (1171)",  match = { class = "Audacious", title = "negative:Audacious" }})
-hl.window_rule({ workspace = "4 silent", move = "(1988) (915)",   match = { class = "Audacious", title = "Playlist Manager" }})
 hl.window_rule({ workspace = "5 silent", render_unfocused = true, match = { class = "obs" }})
 hl.window_rule({ workspace = "6",	match = { title = "PhotoCraft" }})
 hl.window_rule({ workspace = "7",	match = { class = "resolve" }})
@@ -40,9 +38,11 @@ hl.window_rule({	--  [ GAMES & LAUNCHERS ]
 	no_dim           = true,
 	no_anim          = true,
 	no_blur          = true,
+	no_glow		 = true,
+	no_wobble	 = true,
 	no_shadow        = true,
 	no_auto_hdr	 = true,
-	match = { initial_class = "^(steam_app_.*|cs2|RimWorldLinux|osu!|Sober|gamescope|.*exe)$" }
+	match = { initial_class = "^(steam_app_.*|cs2|RimWorldLinux|osu!|Sober|gamescope|.*exe|.*Zomboid)$" }
 })
 hl.window_rule({	-- [ FLOATS - NO FORCED SIZING ]
 	name    = "FLOAT ONLY",
@@ -107,13 +107,6 @@ hl.window_rule({ opacity = 0, no_focus = true, no_blur = true, match = { title =
 hl.window_rule({ center = true, match = { class = "steam", title = "negative:^()$|^(Steam Settings)$" } })
 hl.window_rule({ min_size = "1 1", pin = true, opaque = true, no_dim = true, match = { title = "^(.*notificationtoasts.*)$" } })
 hl.window_rule({ no_dim = true, min_size = "1 1", focus_on_activate = true, float = true, match = { class = "steam", initial_title = "negative:Steam" } })
-
--- [ FIX STEAM 'BIG-PICTURE' MODE ]
-hl.on("window.active", function(w)
-  if w.class == "steam" and w.title == "Steam Big Picture Mode" then
-    hl.dispatch(hl.dsp.window.fullscreen({ action = "set", mode = "fullscreen" }))
-  end
-end)
 
 -- [ DOLPHIN SUB-WINDOWS ]
 hl.window_rule({ min_size = "1 1", match = { title = "^.*(Copying —|Folder —|Exists —|Dialog —).*$" }, center = true, size = "monitor_w*0.25 monitor_h*0.15" })

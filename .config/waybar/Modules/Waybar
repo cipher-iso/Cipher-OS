@@ -21,20 +21,13 @@ resolution(){ hyprctl -j monitors | jq -r '.[] | select(.focused==true) | "\(.wi
 position(){ grep -m1 '"position"' "$CONFIG" | sed -E 's/.*"position":[[:space:]]*"([^"]+)".*/\1/'; }
 
 # [ TILED WINDOWS IDENTIFIER ]
-tiled(){ local ws=$(hyprctl activeworkspace | awk '/workspace ID/ {print $3}'); hyprctl clients | awk -v ws="$ws" '
-        /^Window /{cur_ws="";floating=""}
-        /^\s*workspace:/{cur_ws=$2}
-        /^\s*floating:/{floating=$2}
-        cur_ws==ws && floating==0 {count++;cur_ws=""}
-        END{print count+0}'; }
+tiled(){ local ws=$(hyprctl -j activeworkspace | jq -r '.name // (if .id != null then (.id | tostring) else empty end)'); hyprctl -j clients | jq --arg ws "$ws" '
+        [ .[] | select($ws != "" and
+            ((.workspace.name // (if .workspace.id != null then (.workspace.id | tostring) else "" end)) == $ws) and
+            (.floating == false or .floating == 0)) ] | length'; }
 
 # [ SPECIAL WORKSPACE IDENTIFIER ]
-special(){ hyprctl monitors | awk '
-        BEGIN {focused=0; special=-1}
-        /^Monitor / {focused=0; special=-1}
-        /focused: yes/ {focused=1}
-        /special workspace:/ {special=$3}
-        END {exit !(focused==1 && special != -1 && special != 0)}'; }
+special(){ hyprctl -j monitors | jq -e 'any(.[] | select(.focused==true); ((.specialWorkspace.name // "") != ""))' >/dev/null; }
 
 # [ RELOAD WAYBAR ]
 reload(){

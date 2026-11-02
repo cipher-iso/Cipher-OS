@@ -12,7 +12,7 @@ local function apply_screenshare(active)
     hl.config({ general	= { ["col.active_border"] = "rgb(" .. color .. ")" } })
     hl.config({ decoration = {
     	    	shadow 	= { color = "rgba(" .. color .. opacity },
-    		glow 	= { enabled = true, color = "rgba(" .. color .. "30)" } } })
+    		glow 	= { enabled = true, color = "rgba(" .. color .. "05)" } } })
 end
 
 function Screenshare()
