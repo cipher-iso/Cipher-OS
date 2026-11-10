@@ -2,10 +2,12 @@
 @import "Colors.css";
 
 /* GLOBAL DEFAULTS */
-* {   	all:unset;
+* {
+	all: unset;
 	font-family: JetBrainsMono Nerd Font Propo;
-    	font-weight: 700;
-    	font-size: 22px }
+	font-weight: 700;
+	font-size: 22px;
+}
 
 /* THE ACTUAL BAR */
 window#waybar>box { background-color: alpha(@bg, 1); padding-left: 0.5em; padding-right: 0.5em; margin: 0; margin-bottom: 0em; border-radius: 0em; }
@@ -32,16 +34,12 @@ tooltip 	{ background-color: alpha(@bg, 1);
 		inset -1em 0em 1em -1em @grad2,
 		inset 1em 0em 1em -1em @grad2 }
 #workspaces button {
-    	color: @bg;
-    	padding: 0.1em 0.5em;
+	color: @bg;
+	padding: 0.1em 0.5em;
 	margin: 0.2em;
 	border-radius: 0.15em;
-	transition:
-        	color 0.2s ease,
-        	box-shadow 0.2s ease,
-        	background 0.2s ease;
-    	transition-duration: 0.25s;
-    	transition-timing-function: cubic-bezier(0.25, 1, 0.25, 2);
+	transition-duration: 0.25s;
+	transition-timing-function: cubic-bezier(0.25, 1, 0.25, 2);
 	transition-property: min-width, color, box-shadow, background }
 #workspaces button.focused,
 #workspaces button.active  { min-width: 2em }
@@ -50,21 +48,21 @@ tooltip 	{ background-color: alpha(@bg, 1);
 #workspaces button.focused,
 #workspaces button.active,
 #workspaces button.special:hover {
-    	color: @fg2;
-    	padding: 0em 0.5em;
- 	box-shadow: inset 0 0 4 4px alpha(@bg, 0.5),
-		    0 2 4 alpha(@bg, 0.75);
-    	text-shadow: 0em 0em 0.25em alpha(@fg2, 0.5);
-	background: @bg, linear-gradient(to bottom,
-      		    alpha(@fg2, 0.0), alpha(@fg2, 0.1));}
+	color: @fg2;
+	padding: 0em 0.5em;
+	box-shadow: inset 0 0 4px 4px alpha(@bg, 0.5),
+		    0 2px 4px alpha(@bg, 0.75);
+	text-shadow: 0em 0em 0.25em alpha(@fg2, 0.5);
+	background: linear-gradient(to bottom,
+		    alpha(@fg2, 0.0), alpha(@fg2, 0.1)), @bg; }
 #workspaces button.special,
-#workspaces button:hover{ 
+#workspaces button:hover {
 	color: @fg;
-	box-shadow: inset 0 0 4 4px alpha(@bg, 0.5),
-		    0 2 4 alpha(@bg, 0.75);
+	box-shadow: inset 0 0 4px 4px alpha(@bg, 0.5),
+		    0 2px 4px alpha(@bg, 0.75);
 	text-shadow: 0em 0em 0.25em alpha(@fg, 0.5);
-    	background: @bg, linear-gradient(to bottom,
-		    alpha(@grad2, 0.0), alpha(@grad1, 0.15)) }
+	background: linear-gradient(to bottom,
+		    alpha(@grad2, 0.0), alpha(@grad1, 0.15)), @bg }
 
 /* PRIMARY COLOR & INTERACTIVE HOVER */
 #custom-expand,
@@ -137,6 +135,5 @@ tooltip 	{ background-color: alpha(@bg, 1);
 #custom-reboot:hover,
 #custom-logout:hover,
 #custom-expand:hover,
-#custom-lock:hover,
-#custom-expand:hover 	{ transition: font-size 0.1s ease-out; font-size: 140%; font-weight: 900 }
+#custom-lock:hover 	{ transition: font-size 0.1s ease-out; font-size: 140%; font-weight: 900 }
 #workspaces .workspace-label { font-weight: 900; }

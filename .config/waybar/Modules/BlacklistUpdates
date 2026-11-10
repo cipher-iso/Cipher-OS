@@ -1,4 +1,8 @@
 
+desktop-*
+opusfile
+lz4
+composefs
 kmod
 mtools
 clang-libs
