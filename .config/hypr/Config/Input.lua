@@ -122,8 +122,8 @@ hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("Gamma down"),                 
 --    ┃┓┃ ┃┃┣┫┣┫┃   ┣┫┃┃┃┃┃┗┓
 --    ┗┛┗┛┗┛┻┛┛┗┗┛  ┻┛┻┛┗┻┛┗┛
 -- [ DISCORD PASSTHROUGH ]
-hl.bind("F13", hl.dsp.pass({ window = "class:discord" }))  -- SCREEN-SHARE
-hl.bind("F14", hl.dsp.pass({ window = "class:discord" }))  -- DEAFEN
+hl.bind("F13", hl.dsp.global("discord:discord-toggle-go-live-streaming"))  -- SCREEN-SHARE
+hl.bind("F14", hl.dsp.global("discord:discord-toggle-deafen"))  -- DEAFEN
 
 -- [ OBS PASSTHROUGH ]
 hl.bind(MOD .. " + equal",        hl.dsp.pass({ window = "class:obs" }))  -- BEGIN STREAM

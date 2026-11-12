@@ -20,7 +20,7 @@
 	},
 /* POWER MENU - EXPANDER */
         "custom/expand": {
-            	"format": "  ",
+            	"format": "  ",
 		"exec": "~/.config/waybar/Modules/Gamma",
 		"interval": "once",
 		"return-type": "json",
@@ -60,22 +60,22 @@
 	},
 /* STAT MODULES */
         "cpu": {
-		"interval": 5,
+		"interval": 3,
 		"format": "[  {usage}% ]",
         	"tooltip": false 
         },
         "temperature": {
-		"interval": 5,
+		"interval": 3,
 		"critical-threshold": 80,
 		"format": "[  {temperatureC}°C ]",
 		"tooltip": false,
 		"thermal-zone": 2,
-		"hwmon-path": ["/sys/class/hwmon/hwmon2/temp1_input", "/sys/class/thermal/thermal_zone0/temp"]
+		"hwmon-path": ["/sys/class/hwmon/hwmon6/temp1_input", "/sys/class/thermal/thermal_zone0/temp"]
         },
 	"custom/memory": {
     		"exec": "~/.config/waybar/Modules/MemoryUsage",
     		"return-type": "json",
-    		"interval": 5,
+    		"interval": 3,
     		"tooltip": true
 	},
 /* WAYBAR LOCK */

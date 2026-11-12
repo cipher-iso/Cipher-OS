@@ -5,7 +5,7 @@ function ReloadSystem()
 -- [ PROCESSES TO KILL ]
     local kill = {
     	"solaar",
-        "vicinae",
+        "vicinae-server",
         "hypridle",
         "hyprsunset",
     }
