@@ -39,13 +39,13 @@ fi
 DOTFILES_DIR="$CIPHER_REPO"
 PKG_CONF="$DOTFILES_DIR/DotPKG.conf"
 CONFIG_FILE="$DOTFILES_DIR/DotDIR.conf"
-SOURCE_ENV="$DOTFILES_DIR/.config/hypr/Config/Environment.conf"
-ENV_FILE="$HOME/.config/hypr/Config/Environment.conf"
+SOURCE_ENV="$DOTFILES_DIR/.config/hypr/Config/Environment.lua"
+ENV_FILE="$HOME/.config/hypr/Config/Environment.lua"
 
 # ===================== INPUT VALIDATION =====================
 [[ -f $CONFIG_FILE ]] || { fail "DOTFILES.CONF NOT FOUND"; exit 1; }
 [[ -f $PKG_CONF ]]   || { fail "DotfilesPKG.conf NOT FOUND"; exit 1; }
-[[ -f $SOURCE_ENV ]] || { fail "SOURCE Environment.conf NOT FOUND"; exit 1; }
+[[ -f $SOURCE_ENV ]] || { fail "SOURCE Environment.lua NOT FOUND"; exit 1; }
 
 mapfile -t DOTFILES < <(grep -vE '^\s*#|^\s*$' "$CONFIG_FILE")
 
@@ -166,7 +166,7 @@ prompt "INSTALL ALL DOTFILES?" && {
   [[ $NVIDIA_INSTALL -eq 0 ]] &&
     sed -i '/^# NVIDIA SETTINGS/,/^$/d' "$ENV_FILE"
 
-  AUTOSTART_CONF="$HOME/.config/hypr/Config/AutoStart.conf"
+  AUTOSTART_CONF="$HOME/.config/hypr/Config/AutoStart.lua"
   if [[ -f $AUTOSTART_CONF ]]; then
     sed -i '\|^exec-once = \[workspace 4 silent\] \$Terminal "MC-Server"[[:space:]]*# Minecraft Server$|d' "$AUTOSTART_CONF"
   fi
