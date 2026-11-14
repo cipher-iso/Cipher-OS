@@ -74,7 +74,7 @@ hl.config({
 	    color_inactive = "rgba(00000000)",
 	},
 	motion_blur = {
-	    enabled = true,
+	    enabled = false,
 	    samples = 8,
 	},
 	wobble	= {

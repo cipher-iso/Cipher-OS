@@ -14,8 +14,9 @@ hl.config({
         no_warps            = true,
     },
     binds = {
-        allow_workspace_cycles = true,
-        scroll_event_delay     = 5,
+        allow_workspace_cycles 	= true,
+        scroll_event_delay     	= 5,
+	drag_center_window	= false
     },
 })
 

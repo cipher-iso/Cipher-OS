@@ -5,6 +5,7 @@ function ReloadSystem()
 -- [ PROCESSES TO KILL ]
     local kill = {
     	"solaar",
+	"sunshine",
         "vicinae-server",
         "hypridle",
         "hyprsunset",
@@ -12,6 +13,7 @@ function ReloadSystem()
 -- [ PROCESSES TO SPAWN ]
     local spawn = {
         "hypridle",
+	"sunshine",
         "hyprsunset -i",
 	"Waybar Reload",
 	"solaar -w hide",

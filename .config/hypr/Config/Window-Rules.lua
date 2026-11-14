@@ -63,7 +63,7 @@ hl.window_rule({	-- [ MEDIUM FLOATS ]
 	float  	= true,
 	center 	= true,
 	size   	= "monitor_w*0.45 monitor_h*0.5",
-	match 	= { class = "^.*(pavucontrol-qt|lsfg-vk|xdg-|Update|org.kde.ark).*$" }
+	match 	= { class = "^.*(pavucontrol-qt|lsfg-vk|xdg-|Update|org.kde.ark|ProtonPlus).*$" }
 })
 hl.window_rule({	-- [ LARGE FLOATS ]
 	name   	= "FLOAT LARGE",
