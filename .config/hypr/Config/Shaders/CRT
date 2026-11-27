@@ -13,17 +13,17 @@ uniform int ASPECT_RATIO_MODE; // 4:3 mode
 
 // --- Constants / Tweakables ---
 #define FOURBYTHREE          1
-#define VIBRANCE_STRENGTH    1.2   // 0 = off, 1 = normal, >1 = stronger RGB offset
+#define VIBRANCE_STRENGTH    1.35   // 0 = off, 1 = normal, >1 = stronger RGB offset
 #define CURVATURE            0.015
 #define CONVERGENCE_BASE     0.002
-#define CRT_GAMMA            3.0
-#define CONTRAST             1.2
-#define BLOOM_STRENGTH       0.4
-#define PHOSPHOR_GLOW        0.02
-#define PHOSPHOR_PERSISTENCE 0.38
+#define CRT_GAMMA            2.0
+#define CONTRAST             1.15
+#define BLOOM_STRENGTH       0.35
+#define PHOSPHOR_GLOW        0.025
+#define PHOSPHOR_PERSISTENCE 0.35
 #define GRAIN_STRENGTH       0.015
 #define BLUR_STRENGTH        0.0006
-#define BEAM_WIDTH           0.3
+#define BEAM_WIDTH           0.25
 #define VERTICAL_JITTER      3.5
 #define HORIZONTAL_JITTER    0.000125
 #define HPHASE_NOISE         0.00015
@@ -34,7 +34,7 @@ uniform int ASPECT_RATIO_MODE; // 4:3 mode
 #define NOISE_STRENGTH       0.015  // Overlay noise intensity
 #define AA_FEATHER           0.0005 // width (in UV space) of the edge anti-aliasing fade
 #define AA_STRENGTH          0.25   // 0 = crisp/pixel-perfect, 1 = soft fuzzy classic-CRT look (overall supersample blur, independent of curvature edge AA)
-#define TINT_COLOR    vec3(0.75, 1.0, 0.8)  // greenish glass tint (RGB 0-1)
+#define TINT_COLOR    vec3(0.5647, 0.949, 0.0824)  // greenish glass tint (RGB 0-1)
 #define TINT_STRENGTH 0.025                   // 0 = off, 1 = full tint
 // --- Hash & Noise ---
 float hash(vec2 p) {

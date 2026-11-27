@@ -8,7 +8,6 @@ hl.monitor({
     cm          	= "auto",
     bitdepth		= 10,
     mode        	= "",
-    vrr         	= 3,
     scale		= 1,
 --  [ HDR SETTINGS ]
     sdr_min_luminance   = 0,

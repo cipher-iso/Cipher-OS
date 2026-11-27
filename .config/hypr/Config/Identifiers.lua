@@ -20,7 +20,7 @@ XDPH         = "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG
 Listener     = "~/Scripts/ColorGen/Listener"
 
 -- [ PRIMARY COLORS ]
-PRIMARY      = "00FF40"
+PRIMARY      = "A2F615"
 SECONDARY    = "EBFAFA"
 BACKGROUND   = "000000"
 

@@ -63,7 +63,7 @@ hl.config({
             enabled        = true,
             range          = 32,
             render_power   = 4,
-            color          = "rgba(" .. PRIMARY    .. "02)",
+            color          = "rgba(" .. PRIMARY    .. "05)",
             color_inactive = "rgba(" .. BACKGROUND .. "05)",
         },
 	glow = {

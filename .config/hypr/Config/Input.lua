@@ -10,8 +10,8 @@ hl.config({
     },
     cursor = {
         no_hardware_cursors = 1,
-        no_break_fs_vrr     = 0,
-        no_warps            = true,
+	use_cpu_buffer	    = 1,
+	no_warps            = true,
     },
     binds = {
         allow_workspace_cycles 	= true,

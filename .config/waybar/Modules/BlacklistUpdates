@@ -1,4 +1,10 @@
 
+shelly-flatpak*
+hdf5
+gpsd
+sndio
+graphicsmagic*
+nlohmann-json
 mobile-*
 desktop-*
 opusfile

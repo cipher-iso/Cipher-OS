@@ -10,7 +10,7 @@ hl.exec_cmd(Polkit)	-- Authentication Agent
 Screenshare_Restore()	-- Restore ScreenShare State
 
 -- [ GUI STARTUP ]
-hl.exec_cmd(OBS)		-- OBS
+--hl.exec_cmd(OBS)		-- OBS
 hl.exec_cmd("steam -pipewire")  -- Steam
 hl.exec_cmd("discord")		-- Discord
 hl.exec_cmd(Browser)		-- Browser
